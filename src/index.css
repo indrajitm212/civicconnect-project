@@ -1,0 +1,221 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Civic Engagement Platform Design System - Modern Social Media Style */
+
+@layer base {
+  :root {
+    /* Core Brand Colors */
+    --background: 0 0% 98%;
+    --foreground: 217 33% 17%;
+
+    /* Civic Action Colors */
+    --civic-blue: 221 83% 53%;
+    --civic-blue-light: 221 83% 95%;
+    --civic-blue-foreground: 0 0% 98%;
+
+    --civic-green: 142 76% 36%;
+    --civic-green-light: 142 76% 95%;
+    --civic-green-foreground: 0 0% 98%;
+
+    --civic-orange: 21 95% 52%;
+    --civic-orange-light: 21 95% 95%;
+    --civic-orange-foreground: 0 0% 98%;
+
+    --civic-yellow: 45 96% 53%;
+    --civic-yellow-light: 45 96% 95%;
+    --civic-yellow-foreground: 217 33% 17%;
+
+    --civic-purple: 262 83% 58%;
+    --civic-purple-light: 262 83% 95%;
+    --civic-purple-foreground: 0 0% 98%;
+
+    /* UI System Colors */
+    --card: 0 0% 100%;
+    --card-foreground: 217 33% 17%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 217 33% 17%;
+
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 220 13% 96%;
+    --secondary-foreground: 217 33% 17%;
+
+    --muted: 220 13% 96%;
+    --muted-foreground: 217 19% 45%;
+
+    --accent: 220 13% 96%;
+    --accent-foreground: 217 33% 17%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 221 83% 53%;
+
+    --radius: 12px;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--civic-blue)), hsl(var(--civic-blue)) 50%, hsl(221 83% 60%));
+    --gradient-success: linear-gradient(135deg, hsl(var(--civic-green)), hsl(142 76% 42%));
+    --gradient-warning: linear-gradient(135deg, hsl(var(--civic-orange)), hsl(21 95% 58%));
+    --gradient-pending: linear-gradient(135deg, hsl(var(--civic-yellow)), hsl(45 96% 60%));
+    --gradient-purple: linear-gradient(135deg, hsl(var(--civic-purple)), hsl(262 83% 65%));
+    --gradient-subtle: linear-gradient(180deg, hsl(var(--background)), hsl(220 13% 95%));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--civic-blue)) 0%, hsl(var(--civic-purple)) 100%);
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-card: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-floating: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-civic: 0 4px 14px 0 hsl(var(--civic-blue) / 0.25);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  }
+}
+
+@layer components {
+  /* Status Badges */
+  .status-pending {
+    @apply bg-civic-yellow-light text-civic-yellow-foreground border border-civic-yellow/20;
+  }
+  
+  .status-progress {
+    @apply bg-civic-orange-light text-civic-orange-foreground border border-civic-orange/20;
+  }
+  
+  .status-resolved {
+    @apply bg-civic-green-light text-civic-green-foreground border border-civic-green/20;
+  }
+
+  /* Card Styles */
+  .civic-card {
+    @apply bg-card rounded-2xl border border-border/50 transition-all duration-300;
+    box-shadow: var(--shadow-card);
+  }
+  
+  .civic-card:hover {
+    box-shadow: var(--shadow-floating);
+  }
+
+  /* Gradient Backgrounds */
+  .bg-gradient-primary {
+    background: var(--gradient-primary);
+  }
+  
+  .bg-gradient-success {
+    background: var(--gradient-success);
+  }
+  
+  .bg-gradient-warning {
+    background: var(--gradient-warning);
+  }
+  
+  .bg-gradient-pending {
+    background: var(--gradient-pending);
+  }
+  
+  .bg-gradient-purple {
+    background: var(--gradient-purple);
+  }
+  
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  /* Interactive Elements */
+  .civic-interactive {
+    @apply transition-all duration-200 active:scale-95;
+  }
+
+  .civic-float {
+    @apply transition-all duration-300;
+    box-shadow: var(--shadow-floating);
+  }
+  
+  .civic-float:hover {
+    box-shadow: var(--shadow-civic);
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 2px 4px rgb(0 0 0 / 0.1);
+  }
+  
+  .backdrop-blur-civic {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+}
